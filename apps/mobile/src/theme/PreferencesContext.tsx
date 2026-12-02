@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
+import { Appearance, useColorScheme } from 'react-native';
 
 import {
   DEFAULT_PREFERENCES,
@@ -41,6 +41,13 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
       return next;
     });
   }
+
+  // Push the in-app choice down to native night mode too, so OS-level UI
+  // tied to this app (e.g. the add-widget confirmation) matches it instead
+  // of following only the phone's system theme. 'unspecified' = follow system.
+  useEffect(() => {
+    Appearance.setColorScheme(prefs.appearance === 'system' ? 'unspecified' : prefs.appearance);
+  }, [prefs.appearance]);
 
   const scheme: 'light' | 'dark' =
     prefs.appearance === 'system' ? (systemScheme === 'dark' ? 'dark' : 'light') : prefs.appearance;
