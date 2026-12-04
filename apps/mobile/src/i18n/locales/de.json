@@ -269,7 +269,7 @@
     "once": "einmalig",
     "startTrial": "7 Tage kostenlos testen",
     "noChargeToday": "Heute keine Kosten",
-    "thenPrice": "Dann 14,99 $/Jahr. Jederzeit kündbar.",
+    "thenPrice": "Dann 4,99 $/Jahr. Jederzeit kündbar.",
     "trialThen": "7 Tage kostenlos, danach {{priceLine}}. Jederzeit kündbar.",
     "chargeNow": "Dir werden heute {{priceLine}} berechnet.",
     "restorePurchases": "Käufe wiederherstellen",
@@ -365,6 +365,12 @@
     "emptySubtitle": "Für diesen Tag geplante Ereignisse erscheinen hier.",
     "backTitle": "Start",
     "at": "um"
+  },
+  "updatePrompt": {
+    "title": "Update verfügbar",
+    "message": "Eine neuere Version von PuraEvents ist verfügbar. Aktualisiere jetzt für die neuesten Verbesserungen und Fehlerbehebungen.",
+    "action": "Aktualisieren",
+    "later": "Später"
   },
   "ads": {
     "gateErrorTitle": "Das geht gerade nicht",

@@ -14,6 +14,9 @@ const AD_UNIT_ID = __DEV__
       android: 'ca-app-pub-6967597025156397/8061371074',
     }) as string);
 
+// `paused` holds every show() back — used while the update popup is pending
+// or on screen (see updates/useUpdatePrompt.ts).
+//
 // Mounted once near the app root (see app/_layout.tsx), alongside — not
 // instead of — AdGateProvider: this one isn't gating anything, it just
 // shows an ad on cold start and whenever the app returns to the
@@ -35,7 +38,7 @@ const AD_UNIT_ID = __DEV__
 // confirmed by removing the ad path entirely, not by isolating this one
 // specific cause. If it reproduces again, disable in app/_layout.tsx the
 // same way as before rather than patching further here blind.
-export function AppOpenAdController() {
+export function AppOpenAdController({ paused = false }: { paused?: boolean }) {
   // isReady: a Pro user's status comes from RevenueCat asynchronously at
   // launch — without waiting for it, they'd briefly look Free and get the
   // cold-start ad anyway.
@@ -67,13 +70,13 @@ export function AppOpenAdController() {
   }, [isClosed, load]);
 
   useEffect(() => {
-    if (!isReady || isPro || shownOnColdStart.current || !isLoaded) return;
+    if (paused || !isReady || isPro || shownOnColdStart.current || !isLoaded) return;
     shownOnColdStart.current = true;
     show();
-  }, [isReady, isPro, isLoaded, show]);
+  }, [paused, isReady, isPro, isLoaded, show]);
 
   useForeground(() => {
-    if (!isPro && isLoaded) show();
+    if (!paused && !isPro && isLoaded) show();
   });
 
   return null;

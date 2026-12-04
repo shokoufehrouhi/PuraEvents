@@ -269,7 +269,7 @@
     "once": "once",
     "startTrial": "Start 7-day free trial",
     "noChargeToday": "No charge today",
-    "thenPrice": "Then $14.99/year. Cancel anytime.",
+    "thenPrice": "Then $4.99/year. Cancel anytime.",
     "trialThen": "7 days free, then {{priceLine}}. Cancel anytime.",
     "chargeNow": "You'll be charged {{priceLine}} today.",
     "restorePurchases": "Restore purchases",
@@ -365,6 +365,12 @@
     "emptySubtitle": "Events scheduled for this day will appear here.",
     "backTitle": "Home",
     "at": "at"
+  },
+  "updatePrompt": {
+    "title": "Update available",
+    "message": "A newer version of PuraEvents is available. Update now to get the latest improvements and fixes.",
+    "action": "Update",
+    "later": "Later"
   },
   "ads": {
     "gateErrorTitle": "Can't complete this right now",

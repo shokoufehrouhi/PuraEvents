@@ -269,7 +269,7 @@
     "once": "tek seferlik",
     "startTrial": "7 günlük ücretsiz deneme başlat",
     "noChargeToday": "Bugün ücret alınmaz",
-    "thenPrice": "Sonrasında yılda 14,99$. İstediğin zaman iptal et.",
+    "thenPrice": "Sonrasında yılda 4,99$. İstediğin zaman iptal et.",
     "trialThen": "7 gün ücretsiz, ardından {{priceLine}}. İstediğin zaman iptal et.",
     "chargeNow": "Bugün {{priceLine}} tahsil edilecek.",
     "restorePurchases": "Satın alımları geri yükle",
@@ -365,6 +365,12 @@
     "emptySubtitle": "Bu gün için planlanan etkinlikler burada görünecek.",
     "backTitle": "Ana Sayfa",
     "at": "saat"
+  },
+  "updatePrompt": {
+    "title": "Güncelleme mevcut",
+    "message": "PuraEvents'in daha yeni bir sürümü mevcut. En son iyileştirmeler ve düzeltmeler için şimdi güncelleyin.",
+    "action": "Güncelle",
+    "later": "Daha sonra"
   },
   "ads": {
     "gateErrorTitle": "Bu şu anda tamamlanamıyor",

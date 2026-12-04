@@ -11,6 +11,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 
 import { AdGateProvider } from '../src/ads/adGate';
+import { useUpdatePrompt } from '../src/updates/useUpdatePrompt';
 import { AppOpenAdController } from '../src/ads/AppOpenAdController';
 import { backUpIfChanged } from '../src/backup/driveBackup';
 import { startCalendarSync, syncCalendars } from '../src/calendar/calendarSync';
@@ -86,6 +87,9 @@ function Navigation({ introDone }: { introDone: boolean }) {
   // NotificationDetailModal for the popup itself.
   const [tappedNotification, setTappedNotification] = useState<NotificationInfo | null>(null);
   const [exactAlarmAlert, setExactAlarmAlert] = useState<AppAlertState | null>(null);
+  // New build on the store: popup once per launch, and no App Open ad while
+  // it is pending/visible (see useUpdatePrompt).
+  const updatePrompt = useUpdatePrompt(introDone);
 
   useEffect(() => {
     // On Android 12+ reminders are only on the minute with "Alarms &
@@ -410,7 +414,20 @@ function Navigation({ introDone }: { introDone: boolean }) {
           defect in App Open ads specifically. Needs a fresh real-device
           check regardless — if it reproduces again, disable this one line
           rather than patching further blind. */}
-      <AppOpenAdController />
+      <AppAlertModal
+        alert={
+          updatePrompt.visible
+            ? {
+                title: t('updatePrompt.title'),
+                message: t('updatePrompt.message'),
+                dismissLabel: t('updatePrompt.later'),
+                action: { label: t('updatePrompt.action'), onPress: updatePrompt.update },
+              }
+            : null
+        }
+        onClose={updatePrompt.dismiss}
+      />
+      <AppOpenAdController paused={updatePrompt.adsPaused} />
     </>
   );
 }

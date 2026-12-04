@@ -57,8 +57,8 @@ const PLAN_IDS: PlanId[] = ['monthly', 'yearly', 'lifetime'];
 // PROJECT.md §6.4's list prices — only shown until the real, localized
 // store prices arrive from RevenueCat (or if the store can't be reached,
 // in which case Continue reports that instead of buying anything).
-const FALLBACK_PRICES: Record<PlanId, string> = { monthly: '$2.99', yearly: '$14.99', lifetime: '$29.99' };
-const FALLBACK_YEARLY_SUB = '$1.25/mo\nSave 58%';
+const FALLBACK_PRICES: Record<PlanId, string> = { monthly: '$0.99', yearly: '$4.99', lifetime: '$14.99' };
+const FALLBACK_YEARLY_SUB = '$0.42/mo\nSave 58%';
 
 // PuraEvents Pro comparison + purchase screen. Deliberately fits one
 // screen with no scrolling — every row/tile below is sized to add up

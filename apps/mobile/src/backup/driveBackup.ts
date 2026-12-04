@@ -242,6 +242,16 @@ export async function findRemoteBackup(): Promise<string | null> {
   return file?.modifiedTime ?? null;
 }
 
+async function currentAppearanceChoice(key: string): Promise<string | null> {
+  try {
+    const raw = await AsyncStorage.getItem(key);
+    const appearance = raw ? (JSON.parse(raw) as { appearance?: unknown }).appearance : null;
+    return typeof appearance === 'string' ? appearance : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Replaces this device's events, widgets and settings with the backup.
  *  The caller reloads the app afterwards, so every screen, reminder and
  *  widget starts from the restored data (and the restored language).
@@ -271,6 +281,18 @@ export async function restoreFromDrive(onProgress?: (fraction: number) => void):
     const local = `${FileSystem.documentDirectory}${path}`;
     if (id && !(await FileSystem.getInfoAsync(local)).exists) await downloadToLocal(id, local);
     onProgress?.(++done / steps);
+  }
+
+  // The theme is a per-device choice, not data: an older backup (made while
+  // the theme was still light, say) must not flip it back on restore.
+  const PREFS_KEY = 'puraevents:preferences';
+  const currentAppearance = await currentAppearanceChoice(PREFS_KEY);
+  if (currentAppearance && typeof backup.records[PREFS_KEY] === 'string') {
+    try {
+      backup.records[PREFS_KEY] = JSON.stringify({ ...JSON.parse(backup.records[PREFS_KEY] as string), appearance: currentAppearance });
+    } catch {
+      // Unreadable backed-up prefs are applied as they are.
+    }
   }
 
   const toSet = Object.entries(backup.records).filter((e): e is [string, string] => e[1] !== null);
