@@ -366,6 +366,12 @@
     "backTitle": "Inicio",
     "at": "a las"
   },
+  "updatePrompt": {
+    "title": "Actualización disponible",
+    "message": "Hay una versión más reciente de PuraEvents. Actualiza ahora para obtener las últimas mejoras y correcciones.",
+    "action": "Actualizar",
+    "later": "Más tarde"
+  },
   "ads": {
     "gateErrorTitle": "No se puede completar esto ahora",
     "gateErrorMessage": "Esto necesita que se cargue un anuncio primero, y no fue posible (revisa tu conexión). Explorar sigue funcionando — inténtalo de nuevo en un momento.",

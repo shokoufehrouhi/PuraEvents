@@ -366,6 +366,12 @@
     "backTitle": "Start",
     "at": "um"
   },
+  "updatePrompt": {
+    "title": "Update verfügbar",
+    "message": "Eine neuere Version von PuraEvents ist verfügbar. Aktualisiere jetzt für die neuesten Verbesserungen und Fehlerbehebungen.",
+    "action": "Aktualisieren",
+    "later": "Später"
+  },
   "ads": {
     "gateErrorTitle": "Das geht gerade nicht",
     "gateErrorMessage": "Dafür muss zuerst eine Anzeige geladen werden, was nicht geklappt hat (Verbindung prüfen). Stöbern funktioniert weiterhin — versuch es gleich noch einmal.",

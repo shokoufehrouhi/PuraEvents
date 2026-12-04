@@ -366,6 +366,12 @@
     "backTitle": "Ana Sayfa",
     "at": "saat"
   },
+  "updatePrompt": {
+    "title": "Güncelleme mevcut",
+    "message": "PuraEvents'in daha yeni bir sürümü mevcut. En son iyileştirmeler ve düzeltmeler için şimdi güncelleyin.",
+    "action": "Güncelle",
+    "later": "Daha sonra"
+  },
   "ads": {
     "gateErrorTitle": "Bu şu anda tamamlanamıyor",
     "gateErrorMessage": "Bunun için önce bir reklamın yüklenmesi gerekiyor ve yüklenemedi (bağlantını kontrol et). Gezinmek hâlâ çalışıyor — birazdan tekrar dene.",
