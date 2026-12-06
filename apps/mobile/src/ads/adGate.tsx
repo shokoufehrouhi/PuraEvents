@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Alert, Platform } from 'react-native';
-import { useTranslation } from 'react-i18next';
+import { Platform } from 'react-native';
 import { TestIds, useInterstitialAd } from 'react-native-google-mobile-ads';
 
 import { usePro } from '../subscription';
@@ -126,15 +125,13 @@ export function useAdGate(): AdGateValue {
 }
 
 // Wraps a mutating action's own handler — call the returned guard() instead
-// of the action directly (e.g. a Save/Delete button's onPress). Shows the
+// of the action directly (e.g. a Save button's onPress). Shows the
 // interstitial and runs the action once it closes when the gate is 'ready'
-// (Pro skips straight to the action, no ad); shows a blocking error Alert
-// instead while 'loading' or 'unavailable' — browsing/navigating elsewhere
-// is completely unaffected either way, since nothing here touches
-// rendering until the action itself is actually invoked.
+// (Pro skips straight to the action, no ad); when no ad can be played
+// ('loading' or 'unavailable') the action just runs without one, so the app
+// is never blocked by ad problems.
 export function useGatedAction() {
   const { status, retry, runGated } = useAdGate();
-  const { t } = useTranslation();
 
   return useCallback(
     (action: () => void | Promise<void>) => {
@@ -142,12 +139,13 @@ export function useGatedAction() {
         runGated(action);
         return;
       }
-      Alert.alert(t('ads.gateErrorTitle'), t('ads.gateErrorMessage'), [
-        { text: t('ads.gateRetry'), onPress: retry },
-        { text: t('ads.gateCancel'), style: 'cancel' },
-      ]);
+      // No ad available (still loading, offline, no fill): never block the
+      // user — run the action straight away and try loading an ad again so
+      // the next action can show one.
+      if (status === 'unavailable') retry();
+      action();
     },
-    [status, retry, runGated, t]
+    [status, retry, runGated]
   );
 }
 

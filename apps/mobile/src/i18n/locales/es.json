@@ -372,12 +372,6 @@
     "action": "Actualizar",
     "later": "Más tarde"
   },
-  "ads": {
-    "gateErrorTitle": "No se puede completar esto ahora",
-    "gateErrorMessage": "Esto necesita que se cargue un anuncio primero, y no fue posible (revisa tu conexión). Explorar sigue funcionando — inténtalo de nuevo en un momento.",
-    "gateRetry": "Reintentar",
-    "gateCancel": "Cancelar"
-  },
   "manage": {
     "currentPlan": "Plan actual",
     "currentBadge": "ACTUAL",
