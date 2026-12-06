@@ -218,6 +218,8 @@
     "timeoutMessage": "Adding the widget is taking longer than expected. Please try again.",
     "unsupportedTitle": "Couldn't open widget picker",
     "unsupportedMessage": "Your launcher doesn't support adding widgets this way. Please add it manually — see the steps below.",
+    "alreadyAddedTitle": "Already on Your Home Screen",
+    "alreadyAddedMessage": "The widget is already on your Home Screen, so there's no need to add it again. You may need to swipe to the page it's on.",
     "manualStepsTitle": "Or add it manually",
     "iosNote": "iOS doesn't let apps add widgets automatically — this is the same for every app, not just this one.",
     "iosStep1": "Long-press an empty area of your Home Screen until the apps jiggle",

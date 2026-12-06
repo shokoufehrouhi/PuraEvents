@@ -218,6 +218,8 @@
     "timeoutMessage": "Das Hinzufügen des Widgets dauert länger als erwartet. Bitte versuch es erneut.",
     "unsupportedTitle": "Widget-Auswahl konnte nicht geöffnet werden",
     "unsupportedMessage": "Dein Launcher unterstützt das Hinzufügen von Widgets auf diese Weise nicht. Bitte füge es manuell hinzu — siehe Schritte unten.",
+    "alreadyAddedTitle": "Bereits auf dem Home-Bildschirm",
+    "alreadyAddedMessage": "Das Widget ist bereits auf deinem Home-Bildschirm, du musst es nicht erneut hinzufügen. Eventuell musst du zur entsprechenden Seite wischen.",
     "manualStepsTitle": "Oder manuell hinzufügen",
     "iosNote": "iOS erlaubt Apps nicht, Widgets automatisch hinzuzufügen — das gilt für alle Apps, nicht nur diese.",
     "iosStep1": "Einen leeren Bereich deines Home-Bildschirms lange drücken, bis die Symbole wackeln",

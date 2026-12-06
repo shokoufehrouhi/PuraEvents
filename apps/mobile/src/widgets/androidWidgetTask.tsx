@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import dayjs from 'dayjs';
 import {
   FlexWidget,
+  getWidgetInfo,
   ImageWidget,
   OverlapWidget,
   registerWidgetTaskHandler,
@@ -427,7 +428,16 @@ export function initAndroidWidgetTaskHandler(): void {
 // home-screen confirmation is up), and a false "blocked" on a real success
 // is exactly as bad as a false "added" on a real block.
 // 'added': a WIDGET_ADDED fired after this call started.
-export async function requestPinWidgetToHomeScreen(): Promise<'added' | 'declined' | 'silentlyBlocked'> {
+// 'alreadyAdded': a CountdownWidget instance is already on the Home Screen.
+// Every instance shows the same "nearest upcoming event", so a second one
+// would only be a duplicate — we skip the pin request entirely.
+export async function requestPinWidgetToHomeScreen(): Promise<'added' | 'declined' | 'silentlyBlocked' | 'alreadyAdded'> {
+  try {
+    const existing = await getWidgetInfo(ANDROID_WIDGET_NAME);
+    if (existing.length > 0) return 'alreadyAdded';
+  } catch {
+    // Can't tell — fall through to the normal pin flow.
+  }
   const startedAt = Date.now();
   const accepted = await requestPinWidget({ widgetName: ANDROID_WIDGET_NAME });
   if (!accepted) return 'declined';
