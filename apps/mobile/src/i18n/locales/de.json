@@ -372,12 +372,6 @@
     "action": "Aktualisieren",
     "later": "Später"
   },
-  "ads": {
-    "gateErrorTitle": "Das geht gerade nicht",
-    "gateErrorMessage": "Dafür muss zuerst eine Anzeige geladen werden, was nicht geklappt hat (Verbindung prüfen). Stöbern funktioniert weiterhin — versuch es gleich noch einmal.",
-    "gateRetry": "Erneut versuchen",
-    "gateCancel": "Abbrechen"
-  },
   "manage": {
     "currentPlan": "Aktueller Plan",
     "currentBadge": "AKTUELL",

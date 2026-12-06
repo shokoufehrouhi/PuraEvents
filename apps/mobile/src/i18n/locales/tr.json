@@ -372,12 +372,6 @@
     "action": "Güncelle",
     "later": "Daha sonra"
   },
-  "ads": {
-    "gateErrorTitle": "Bu şu anda tamamlanamıyor",
-    "gateErrorMessage": "Bunun için önce bir reklamın yüklenmesi gerekiyor ve yüklenemedi (bağlantını kontrol et). Gezinmek hâlâ çalışıyor — birazdan tekrar dene.",
-    "gateRetry": "Tekrar Dene",
-    "gateCancel": "İptal"
-  },
   "manage": {
     "currentPlan": "Mevcut plan",
     "currentBadge": "MEVCUT",
