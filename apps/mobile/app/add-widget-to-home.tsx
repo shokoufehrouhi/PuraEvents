@@ -104,6 +104,8 @@ export default function AddWidgetToHomeScreen() {
       ]);
       if (result === 'added') {
         setAlert({ title: t('addWidgetHome.successTitle'), message: t('addWidgetHome.successMessage'), variant: 'success' });
+      } else if (result === 'alreadyAdded') {
+        setAlert({ title: t('addWidgetHome.alreadyAddedTitle'), message: t('addWidgetHome.alreadyAddedMessage'), variant: 'warning' });
       } else if (result === 'silentlyBlocked') {
         setAlert({
           title: t('addWidgetHome.permissionTitle'),

@@ -218,6 +218,8 @@
     "timeoutMessage": "Widget eklemek beklenenden uzun sürüyor. Lütfen tekrar dene.",
     "unsupportedTitle": "Widget seçici açılamadı",
     "unsupportedMessage": "Başlatıcın widget eklemeyi bu şekilde desteklemiyor. Lütfen manuel olarak ekle — aşağıdaki adımlara bak.",
+    "alreadyAddedTitle": "Zaten Ana Ekranda",
+    "alreadyAddedMessage": "Widget zaten ana ekranında, tekrar eklemene gerek yok. Bulunduğu sayfaya kaydırman gerekebilir.",
     "manualStepsTitle": "Ya da manuel olarak ekle",
     "iosNote": "iOS, uygulamaların widget'ları otomatik eklemesine izin vermez — bu tüm uygulamalar için geçerlidir, sadece bu uygulama için değil.",
     "iosStep1": "Ana ekranında boş bir alana, simgeler titremeye başlayana kadar uzun bas",

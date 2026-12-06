@@ -218,6 +218,8 @@
     "timeoutMessage": "Agregar el widget está tardando más de lo esperado. Inténtalo de nuevo.",
     "unsupportedTitle": "No se pudo abrir el selector de widgets",
     "unsupportedMessage": "Tu launcher no admite añadir widgets de esta forma. Añádelo manualmente — consulta los pasos de abajo.",
+    "alreadyAddedTitle": "Ya está en tu pantalla de inicio",
+    "alreadyAddedMessage": "El widget ya está en tu pantalla de inicio, no hace falta añadirlo otra vez. Quizá tengas que deslizar a la página donde está.",
     "manualStepsTitle": "O añádelo manualmente",
     "iosNote": "iOS no permite que las apps añadan widgets automáticamente — esto aplica a todas las apps, no solo a esta.",
     "iosStep1": "Mantén pulsada un área vacía de tu pantalla de inicio hasta que los iconos empiecen a moverse",
