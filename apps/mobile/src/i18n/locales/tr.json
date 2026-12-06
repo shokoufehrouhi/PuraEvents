@@ -370,7 +370,7 @@
   },
   "updatePrompt": {
     "title": "Güncelleme mevcut",
-    "message": "PuraEvents'in daha yeni bir sürümü mevcut. En son iyileştirmeler ve düzeltmeler için şimdi güncelleyin.",
+    "message": "PuraEvents'in daha yeni bir sürümü mevcut. En son iyileştirmeler ve düzeltmeler için şimdi güncelle.",
     "action": "Güncelle",
     "later": "Daha sonra"
   },
