@@ -240,7 +240,11 @@ export function AnimatedSplash({ onFinish }: { onFinish: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  root: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
+  // direction: 'ltr' on purpose, even in Farsi/Arabic: the logo shards and the
+  // typed Latin brand name are positioned with absolute left/top, which React
+  // Native mirrors under RTL — that scattered the shards (square corners left
+  // poking out around the logo) and typed the name in from the right.
+  root: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', direction: 'ltr' },
   logoBox: { width: SIZE, height: SIZE, alignItems: 'center', justifyContent: 'center' },
   glow: { position: 'absolute', width: 340, height: 340 },
   // Pinned below the logo's fixed center, so the logo sits at the exact
