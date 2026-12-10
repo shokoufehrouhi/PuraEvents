@@ -35,7 +35,7 @@
         "android.permission.SCHEDULE_EXACT_ALARM"
       ],
       "package": "com.puraapps.puraevents",
-      "versionCode": 25
+      "versionCode": 27
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -71,7 +71,7 @@
             "deploymentTarget": "16.4"
           },
           "android": {
-            "minSdkVersion": 30
+            "minSdkVersion": 29
           }
         }
       ],
@@ -111,6 +111,7 @@
       "./plugins/withShareDownloadPaths",
       "./plugins/withReleaseSigning",
       "./plugins/withBackupRules",
+      "./plugins/withLargeHeap",
       [
         "react-native-google-mobile-ads",
         {
